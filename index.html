@@ -63,7 +63,7 @@ p{margin:0}
 .ring-item a{display:block}
 .ring-item a:hover{opacity:1}
 .ring-tile{position:relative;width:100%;aspect-ratio:1/1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
-.ring-tile svg{display:block;width:100%;height:auto;overflow:visible}
+.ring-tile svg{display:block;width:100%;height:auto;overflow:visible;filter:blur(.4px)}
 .ring-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:grayscale(1) blur(6px);opacity:.45;pointer-events:none}
 .ring-tile__house{margin-top:10px;font-family:var(--font-display);font-size:clamp(14px,1.5vw,21px);line-height:1.1;text-align:center;color:var(--text);opacity:.6}
 .ring-item__caption{display:block;margin-top:10px;text-align:center;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;opacity:0;transition:opacity .3s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -285,37 +285,34 @@ const SHEET_URL = 'https://script.google.com/macros/s/AKfycbxspza42JjJsgtiZ2HQwO
 
 // The houses on the ring. To show a real bag later, add  img: 'bags/chanel.png'  (a cut-out photo); it is shown greyed out.
 const HOUSES = [
-  { name: 'Chanel', from: '$1,100', shape: 'flap', size: 0.82 },
-  { name: 'Louis Vuitton', from: '$800', shape: 'dome', size: 1 },
-  { name: 'Fendi', from: '$600', shape: 'slim', size: 0.78 },
-  { name: 'Prada', from: '$700', shape: 'topHandle', size: 0.9 },
-  { name: 'Bottega Veneta', from: '$700', shape: 'baguette', size: 0.84 }
+  { name: 'Chanel', from: '$1,100', shape: 'flap', size: 0.8 },
+  { name: 'Louis Vuitton', from: '$800', shape: 'dome', size: 0.98 },
+  { name: 'Fendi', from: '$600', shape: 'baguette', size: 0.84 },
+  { name: 'Prada', from: '$700', shape: 'tote', size: 0.92 },
+  { name: 'Bottega Veneta', from: '$700', shape: 'pouch', size: 0.86 }
 ];
 
-// Soft grey silhouettes in the theme's palette.
-const BODY = '#E4E2DD', DEEP = '#D6D3CD', LINE = '#C6C2BA';
+// Soft, shadow-like silhouettes: one tone, gentle top-to-bottom fade, no outlines.
+document.body.insertAdjacentHTML('afterbegin', `<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <linearGradient id="bagFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EAE8E3"/><stop offset="1" stop-color="#D2CEC7"/></linearGradient>
+  <radialGradient id="bagGround" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".10"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+</defs></svg>`);
+const STRAP = '#D4D0C9', SEAM = 'rgba(0,0,0,.045)';
+const ground = '<ellipse cx="100" cy="170" rx="78" ry="7" fill="url(#bagGround)"/>';
 const BAGS = {
-  flap: `<path d="M52 92 C52 30 148 30 148 92" fill="none" stroke="${LINE}" stroke-width="1.6"/>
-    <path d="M55 92 C55 36 145 36 145 92" fill="none" stroke="${LINE}" stroke-width="1.6"/>
-    <rect x="42" y="90" width="116" height="74" rx="3" fill="${BODY}"/>
-    <path d="M42 93 Q42 90 45 90 H155 Q158 90 158 93 V128 H42 Z" fill="${DEEP}"/>
-    <path d="M42 128 H158" stroke="${LINE}" stroke-width="1"/>
-    <rect x="94" y="122" width="12" height="10" rx="1.5" fill="${LINE}"/>`,
-  dome: `<path d="M72 76 C72 44 92 44 92 74 M108 74 C108 44 128 44 128 76" fill="none" stroke="${LINE}" stroke-width="4"/>
-    <path d="M26 166 V116 Q26 72 100 72 Q174 72 174 116 V166 Z" fill="${BODY}"/>
-    <path d="M40 98 Q100 82 160 98" fill="none" stroke="${LINE}" stroke-width="2"/>
-    <rect x="26" y="150" width="148" height="16" fill="${DEEP}"/>`,
-  slim: `<path d="M40 116 C50 86 150 86 160 116" fill="none" stroke="${LINE}" stroke-width="4"/>
-    <rect x="22" y="112" width="156" height="44" rx="10" fill="${BODY}"/>
-    <path d="M22 122 Q22 112 32 112 H168 Q178 112 178 122 V136 H22 Z" fill="${DEEP}"/>
-    <rect x="84" y="128" width="32" height="10" rx="2" fill="${LINE}"/>`,
-  topHandle: `<path d="M68 86 C68 54 132 54 132 86" fill="none" stroke="${LINE}" stroke-width="5"/>
-    <path d="M36 92 H164 L170 164 H30 Z" fill="${BODY}"/>
-    <path d="M36 92 H164 L165 104 H35 Z" fill="${DEEP}"/>
-    <path d="M52 92 L48 164 M148 92 L152 164" stroke="${LINE}" stroke-width="1"/>`,
-  baguette: `<path d="M50 104 C58 62 142 62 150 104" fill="none" stroke="${LINE}" stroke-width="7" stroke-linecap="round"/>
-    <rect x="30" y="98" width="140" height="66" rx="26" fill="${BODY}"/>
-    <path d="M44 112 Q100 124 156 112" fill="none" stroke="${LINE}" stroke-width="1.5"/>`
+  flap: ground + `<path d="M56 94 C56 40 144 40 144 94" fill="none" stroke="${STRAP}" stroke-width="2"/>
+    <path d="M44 96 Q44 90 50 90 H150 Q156 90 156 96 L158 160 Q158 166 152 166 H48 Q42 166 42 160 Z" fill="url(#bagFill)"/>
+    <path d="M44 96 Q44 90 50 90 H150 Q156 90 156 96 V124 Q100 130 44 124 Z" fill="${SEAM}"/>`,
+  dome: ground + `<path d="M74 78 C74 48 92 48 92 76 M108 76 C108 48 126 48 126 78" fill="none" stroke="${STRAP}" stroke-width="4" stroke-linecap="round"/>
+    <path d="M28 166 C28 118 42 76 100 74 C158 76 172 118 172 166 Z" fill="url(#bagFill)"/>
+    <path d="M28 166 C28 156 29 150 30 146 H170 C171 150 172 156 172 166 Z" fill="${SEAM}"/>`,
+  baguette: ground + `<path d="M50 112 C56 78 144 78 150 112" fill="none" stroke="${STRAP}" stroke-width="6" stroke-linecap="round"/>
+    <path d="M22 136 C22 116 28 108 44 108 H156 C172 108 178 116 178 136 C178 154 172 162 156 162 H44 C28 162 22 154 22 136 Z" fill="url(#bagFill)"/>
+    <path d="M22 132 C22 116 28 108 44 108 H156 C172 108 178 116 178 132 Z" fill="${SEAM}"/>`,
+  tote: ground + `<path d="M66 86 C66 30 96 30 96 86 M104 86 C104 30 134 30 134 86" fill="none" stroke="${STRAP}" stroke-width="2.6"/>
+    <path d="M50 86 H150 L158 162 Q158 166 154 166 H46 Q42 166 42 162 Z" fill="url(#bagFill)"/>`,
+  pouch: ground + `<path d="M26 122 C26 92 50 84 100 84 C150 84 174 92 174 122 C174 154 152 166 100 166 C48 166 26 154 26 122 Z" fill="url(#bagFill)"/>
+    <path d="M26 122 C26 92 50 84 100 84 C150 84 174 92 174 122 C150 110 50 110 26 122 Z" fill="${SEAM}"/>`
 };
 
 (function buildRing() {
