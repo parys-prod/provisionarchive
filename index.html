@@ -50,10 +50,11 @@ p{margin:0}
 
 /* Rotating cover: the houses */
 .ring-hero{border-bottom:4px double var(--text)}
-.ring-hero__stage{position:relative;height:clamp(560px,62vw,720px);overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.ring-hero__stage{position:relative;height:clamp(740px,58vw,820px);overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .ring-hero.is-ready .ring-hero__stage{cursor:grab}
 .ring-hero__dateline{position:absolute;top:14px;left:0;right:0;display:flex;justify-content:space-between;gap:12px;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);z-index:60;pointer-events:none}
-.ring-hero__mast{position:absolute;top:48px;left:0;right:0;text-align:center;z-index:50;pointer-events:none}
+.ring-hero__mast{position:absolute;top:48px;left:0;right:0;text-align:center;z-index:130;pointer-events:none}
+.ring-hero__mast form,.ring-hero__mast .done{pointer-events:auto}
 .ring-hero__name{font-family:var(--font-display);font-weight:500;font-size:clamp(44px,7vw,104px);line-height:.85;letter-spacing:-0.02em;margin:0}
 .ring-hero__name sup{font-family:var(--font-body);font-size:.08em;vertical-align:top;letter-spacing:0;margin-left:.1em}
 .ring-hero__mast .tagline{font-size:13px;margin-top:14px}
@@ -73,7 +74,7 @@ p{margin:0}
 .coverline__title{font-family:var(--font-display);font-style:italic;font-size:30px;line-height:1.05;color:var(--accent)}
 .coverline__text{font-family:var(--font-serif);font-size:15px;line-height:1.45;margin-top:8px}
 .ring-hero__drag{position:absolute;left:calc(50% - 32px);top:33%;width:64px;height:64px;border:1px dashed var(--text);border-radius:50%;display:none;align-items:center;justify-content:center;font-size:10px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;z-index:120;pointer-events:none;background:var(--bg)}
-.ring-hero.is-ready .ring-hero__drag{display:flex}
+.ring-hero.is-ready .ring-hero__drag{display:none}
 .ring-hero__bar{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-block:18px 22px;border-top:1px solid var(--text)}
 .ring-hero__issue{display:flex;flex-direction:column;gap:4px}
 .ring-hero__controls{display:flex;margin-left:-12px}
@@ -89,13 +90,21 @@ p{margin:0}
 .ring-hero:not(.is-ready) .ring-hero__items{position:absolute;left:0;right:0;bottom:40px;display:flex;gap:24px;overflow-x:auto;padding-inline:var(--gutter);z-index:70}
 .ring-hero:not(.is-ready) .ring-item{position:static;flex:none}
 @media (max-width:749px){
-  .ring-hero__stage{height:520px}
+  .ring-hero__stage{height:860px}
   .ring-hero__coverline,.ring-hero__drag,.ring-hero__dateline span+span{display:none !important}
   .ring-hero__bar{justify-content:center;text-align:center}
   .ring-hero__issue{align-items:center}
   .ring-hero__controls{margin-left:0}
 }
 
+/* Sign-up, front and centre */
+.hero-form{width:min(560px,calc(100% - 2*var(--gutter)));margin:28px auto 0;display:flex;flex-direction:column;gap:12px;background:var(--bg);text-align:left}
+.hero-form__lead{font-family:var(--font-serif);font-size:17px;line-height:1.5;text-align:center;margin-bottom:4px}
+.hero-form .choice{grid-template-columns:1fr 1fr}
+.hero-form .choice label{min-height:44px;font-size:13px}
+.hero-form .form-note,.hero-form .form-error{text-align:center}
+@media (max-width:480px){.hero-form .inline-form .btn{flex:1 1 100%}}
+.ring-hero__mast .done{width:min(560px,calc(100% - 2*var(--gutter)));margin:28px auto 0;text-align:center;background:var(--bg)}
 /* Request access */
 .access{padding-block:var(--section)}
 .access__grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:64px;align-items:end}
@@ -120,7 +129,7 @@ p{margin:0}
 .done{padding:28px;border:1px solid var(--border);display:flex;flex-direction:column;gap:8px}
 .done__line{font-family:var(--font-display);font-style:italic;font-size:30px;line-height:1.1;color:var(--accent)}
 @media (max-width:899px){.access__grid{grid-template-columns:minmax(0,1fr);gap:40px}}
-@media (max-width:480px){.choice{grid-template-columns:1fr}}
+
 
 /* Letter from the editor */
 .editorial{padding-block:var(--section);border-top:1px solid var(--border)}
@@ -170,6 +179,26 @@ p{margin:0}
     <div class="ring-hero__mast">
       <h1 class="ring-hero__name">PROVISION<sup>®</sup></h1>
       <p class="tagline">Good taste. Better intentions.</p>
+      <form class="hero-form" id="form" novalidate>
+        <p class="hero-form__lead">The archive opens soon. Request first access, or tell us about a bag you'd like to consign.</p>
+        <fieldset class="choice">
+          <legend class="visually-hidden">I'd like to</legend>
+          <input type="radio" name="intent" id="i-collect" value="collect" checked><label for="i-collect">First access to buy</label>
+          <input type="radio" name="intent" id="i-consign" value="consign"><label for="i-consign">Consign a bag</label>
+        </fieldset>
+        <div class="inline-form">
+          <label for="email" class="visually-hidden">Email address</label>
+          <input type="email" id="email" name="email" autocomplete="email" placeholder="Email address" required>
+          <div class="visually-hidden" aria-hidden="true"><label>Leave blank<input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>
+          <button type="submit" class="btn btn--solid" id="submit">Request access</button>
+        </div>
+        <p class="form-error" id="err" role="alert" hidden>Please check the address and try again.</p>
+        <p class="form-note">One letter when the archive opens. Nothing in between.</p>
+      </form>
+      <div class="done" id="done" role="status" hidden>
+        <p class="kicker" id="done-k"></p>
+        <p class="done__line" id="done-l"></p>
+      </div>
     </div>
     <ul class="ring-hero__items" role="list" data-ring-list></ul>
     <div class="ring-hero__coverline ring-hero__coverline--left">
@@ -180,7 +209,7 @@ p{margin:0}
       <p class="coverline__title">Authenticated, always.</p>
       <p class="coverline__text">Every bag is verified before it is listed.</p>
     </div>
-    <span class="ring-hero__drag" aria-hidden="true">Drag</span>
+    
   </div>
 
   <div class="ring-hero__bar page-width">
@@ -192,47 +221,15 @@ p{margin:0}
       </div>
       <h2 class="ring-hero__heading">The houses on our list</h2>
     </div>
-    <a class="ring-hero__current" href="#access" data-ring-current aria-live="polite">
+    <a class="ring-hero__current" href="#houses" data-ring-current aria-live="polite">
       <span class="ring-hero__current-designer">Under wraps</span>
       <span class="ring-hero__current-title" data-ring-title></span>
       <span class="ring-hero__current-price" data-ring-price></span>
     </a>
-    <a class="btn btn--solid" href="#access" data-intent="collect">Request first access</a>
+    <a class="btn btn--solid" href="#houses" data-intent="collect">Request first access</a>
   </div>
 </section>
 
-<section class="access" id="access" aria-labelledby="access-h">
-  <div class="page-width access__grid">
-    <div>
-      <p class="kicker">Issue No. 01 · By invitation first</p>
-      <h2 class="access__heading" id="access-h">See the first edit<br><em>before anyone else.</em></h2>
-      <p class="access__text">Provision is a New York house for authenticated vintage designer bags. Leave your email and you'll hear from us when the archive opens. One letter when it's ready, nothing in between.</p>
-    </div>
-    <div>
-      <form class="access__form" id="form" novalidate>
-        <fieldset class="choice">
-          <legend>I'd like to</legend>
-          <input type="radio" name="intent" id="i-collect" value="collect" checked><label for="i-collect">Get first access to buy</label>
-          <input type="radio" name="intent" id="i-consign" value="consign"><label for="i-consign">Consign a bag</label>
-        </fieldset>
-        <div class="field">
-          <label for="email">Email address</label>
-          <div class="inline-form">
-            <input type="email" id="email" name="email" autocomplete="email" required>
-            <div class="visually-hidden" aria-hidden="true"><label>Leave blank<input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>
-            <button type="submit" class="btn btn--solid" id="submit">Request access</button>
-          </div>
-        </div>
-        <p class="form-error" id="err" role="alert" hidden>Please check the address and try again.</p>
-        <p class="form-note">We'll only write about Provision. Unsubscribe any time.</p>
-      </form>
-      <div class="done" id="done" role="status" hidden>
-        <p class="kicker" id="done-k"></p>
-        <p class="done__line" id="done-l"></p>
-      </div>
-    </div>
-  </div>
-</section>
 
 <section class="editorial" aria-label="Letter from the editor">
   <div class="page-width editorial__grid">
@@ -256,7 +253,7 @@ p{margin:0}
     <div class="concierge__body">
       <p>Have a bag with more life in it than your closet allows? We take care of everything between your shelf and its next owner: a private consultation, authentication, an honest valuation, photography and placement. You're paid when it finds its next home.</p>
       <div class="concierge__actions">
-        <a class="btn btn--light" href="#access" data-intent="consign">Start a consignment</a>
+        <a class="btn btn--light" href="#houses" data-intent="consign">Start a consignment</a>
         <a class="text-link" href="mailto:info@provisionarchive.com">info@provisionarchive.com</a>
       </div>
     </div>
@@ -309,7 +306,7 @@ const HOUSES = [
     li.dataset.title = h.name;
     li.dataset.price = 'Pieces from ' + h.from;
     const a = document.createElement('a');
-    a.href = '#access'; a.draggable = false;
+    a.href = '#houses'; a.draggable = false;
     a.setAttribute('aria-label', h.name + ', under wraps');
     const tile = document.createElement('span');
     tile.className = 'ring-tile';
