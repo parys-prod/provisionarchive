@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PROVISION® — The archive opens soon</title>
+<meta name="description" content="Provision is a New York archive of authenticated vintage designer bags. Request first access, or consign a bag with us.">
+<meta property="og:title" content="PROVISION® — The archive opens soon">
+<meta property="og:description" content="Vintage from the great houses, with a second life ahead. Request first access.">
+<meta property="og:url" content="https://provisionarchive.com/">
+<meta name="theme-color" content="#F3EDE2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Libre+Caslon+Text:ital@0;1&family=Inter:wght@500;600&display=swap">
+<style>
+:root{--paper:#F3EDE2;--deep:#E8DFCF;--ink:#141210;--muted:#4F4740;--ox:#5C1A1B;--gold:#B89B5E;--cognac:#7E4F31}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Libre Caslon Text',Georgia,serif;overflow-x:hidden}
+a{color:var(--ink)}a:hover{color:var(--ox)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.band :focus-visible{outline-color:var(--paper)}
+.wrap{max-width:1360px;margin:0 auto;padding:0 28px}
+.label{font-family:Inter,system-ui,sans-serif;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.serif{font-family:'Bodoni Moda',Didot,serif}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 30px;border:1px solid var(--ink);border-radius:999px;background:var(--ink);color:var(--paper);font-family:Inter,system-ui,sans-serif;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;cursor:pointer}
+.btn:hover{color:var(--paper);background:#000}
+.topbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px;padding:20px 0;border-bottom:1px solid var(--ink)}
+.topbar a{color:var(--ink);text-decoration:none}
+.live{display:flex;align-items:center;gap:8px;color:var(--ink)}
+.dot{width:7px;height:7px;border-radius:999px;background:var(--ox);animation:blink 1.8s ease-in-out infinite}
+/* Cover + wheel */
+.cover{position:relative;height:560px;display:flex;flex-direction:column;align-items:center;justify-content:center;perspective:1600px;transform-style:preserve-3d}
+.ring{position:absolute;top:42%;left:50%;width:0;height:0;transform-style:preserve-3d;transform:rotateX(-8deg);animation:spin 46s linear infinite}
+.ring svg{position:absolute;left:-60px;top:-50px;width:120px;height:100px;overflow:visible}
+h1{position:relative;transform:translateZ(0);margin:0;font-family:'Bodoni Moda',Didot,serif;font-weight:500;font-size:clamp(64px,13.5vw,184px);line-height:.82;letter-spacing:-.02em;text-align:center}
+h1 sup{font-family:Inter,system-ui,sans-serif;font-weight:500;font-size:.08em;vertical-align:top;margin-left:.12em;letter-spacing:0;position:relative;top:.6em}
+.tagline{position:relative;transform:translateZ(0);margin:120px 0 0;font-family:Inter,system-ui,sans-serif;font-size:13px;font-weight:500;letter-spacing:.32em;text-transform:uppercase;text-align:center;padding:0 16px}
+.double{border-top:4px double var(--ink)}
+/* Sign-up */
+.reserve{max-width:680px;margin:0 auto;padding:72px 0 112px;display:flex;flex-direction:column;align-items:center;gap:24px;text-align:center}
+.reserve h2{margin:0;font-style:italic;font-weight:400;font-size:clamp(40px,5.4vw,64px);line-height:1.04;color:var(--ox)}
+.lead{margin:0;font-size:20px;line-height:32px}
+.choice{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;border:0;padding:0;margin:0}
+.choice legend{position:absolute;left:-9999px}
+.choice input{position:absolute;opacity:0;pointer-events:none}
+.choice label{display:inline-flex;align-items:center;height:44px;padding:0 22px;border:1px dashed var(--ink);border-radius:999px;font-family:Inter,system-ui,sans-serif;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.choice input:checked+label{background:var(--ink);color:var(--paper);border-style:solid}
+.choice input:focus-visible+label{outline:2px solid var(--ink);outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;width:100%;max-width:600px;text-align:left}
+.row label{flex:1 1 280px;display:flex;flex-direction:column;gap:8px}
+input[type=email]{height:52px;padding:0 22px;border:1px dashed var(--ink);border-radius:999px;background:var(--deep);font:16px 'Libre Caslon Text',Georgia,serif;color:var(--ink);width:100%}
+input::placeholder{color:var(--muted)}
+.btn[disabled]{opacity:.6;cursor:wait}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.small{margin:0;font-size:15px;line-height:22px;color:var(--muted)}
+.err{margin:0;color:var(--ox)}
+.done{width:100%;max-width:600px;padding:28px;border:1px dashed var(--ink);background:var(--deep)}
+.done p.serif{margin:0;font-style:italic;font-size:34px;line-height:1.1;color:var(--ox)}
+/* Houses */
+.houses{border-top:1px solid var(--ink);padding:96px 0 112px}
+.houses-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:48px}
+.big{margin:0;font-family:'Bodoni Moda',Didot,serif;font-weight:500;font-size:clamp(48px,7vw,104px);line-height:.9;letter-spacing:-.02em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1px;background:var(--ink);border:1px solid var(--ink);list-style:none;margin:0;padding:0}
+.grid li{background:var(--paper);padding:28px 24px 32px;display:flex;flex-direction:column;gap:18px}
+.grid .top{display:flex;justify-content:space-between}
+.veil{height:150px;display:flex;align-items:center;justify-content:center;background:var(--deep)}
+.veil svg{width:130px;height:108px;filter:blur(1.5px);opacity:.55}
+.grid .name{margin:0;font-size:30px;line-height:1.05}
+.grid .price span{color:var(--ink)}
+/* Consign */
+.band{background:var(--ink);color:var(--paper)}
+.band .wrap{padding-top:112px;padding-bottom:112px;display:flex;flex-wrap:wrap;gap:56px}
+.band .col{flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:24px}
+.band .label.kicker{color:var(--gold);margin:0}
+.ghost{align-self:flex-start;background:transparent;border:1px dashed var(--paper);color:var(--paper)}
+.ghost:hover{background:var(--paper);color:var(--ink)}
+.steps{flex:1 1 460px;min-width:0;list-style:none;margin:0;padding:0;border-top:1px solid var(--muted)}
+.steps li{display:flex;gap:24px;padding:26px 0;border-bottom:1px solid var(--muted)}
+.steps .n{font-family:'Bodoni Moda',Didot,serif;font-style:italic;font-size:34px;line-height:1;color:var(--gold);width:44px;flex-shrink:0}
+.steps h3{margin:0 0 6px;font-family:'Bodoni Moda',Didot,serif;font-weight:400;font-size:30px;line-height:1.05}
+.steps p{margin:0;font-size:15px;line-height:22px;color:#D9D1C3}
+/* Editor */
+.editor{max-width:820px;margin:0 auto;padding:120px 0;text-align:center;display:flex;flex-direction:column;align-items:center;gap:28px}
+.editor blockquote{margin:0;font-family:'Bodoni Moda',Didot,serif;font-style:italic;font-size:clamp(36px,5vw,60px);line-height:1.06;color:var(--ox)}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding:32px 0 40px}
+footer a{text-transform:none;letter-spacing:.04em}
+[hidden]{display:none !important}
+@keyframes spin{from{transform:rotateX(-8deg) rotateY(0)}to{transform:rotateX(-8deg) rotateY(-360deg)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+@media (max-width:640px){.cover{height:440px}.ring svg{left:-36px;top:-30px;width:72px;height:60px}.tagline{margin-top:110px;letter-spacing:.22em}}
+@media (prefers-reduced-motion:reduce){*{animation:none !important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar label">
+    <span>Vol. 01 · No. 01 · New York, N.Y.</span>
+    <span class="live"><span class="dot" aria-hidden="true"></span>The archive opens soon</span>
+    <a href="#consign" data-intent="consign">Consign with us →</a>
+  </div>
+</div>
+
+<header class="cover">
+  <div class="ring" id="ring" aria-hidden="true"></div>
+  <h1>PROVISION<sup>®</sup></h1>
+  <p class="tagline">Good taste. Better intentions.</p>
+</header>
+
+<div class="wrap">
+  <div class="double"></div>
+
+  <section class="reserve" id="reserve" aria-labelledby="reserve-h">
+    <p class="label" style="margin:0">Issue No. 01 · By invitation first</p>
+    <h2 class="serif" id="reserve-h">Vintage from the great houses, with a second life ahead.</h2>
+    <p class="lead">Provision is a New York archive of authenticated designer bags. The first edit is being sourced now. Put your name down and you'll see it before anyone else.</p>
+
+    <form id="form" novalidate style="display:contents">
+      <fieldset class="choice">
+        <legend>I'm here to</legend>
+        <input type="radio" name="intent" id="i-collect" value="collect" checked><label for="i-collect">I want first access</label>
+        <input type="radio" name="intent" id="i-consign" value="consign"><label for="i-consign">I have a bag to consign</label>
+      </fieldset>
+      <div class="row">
+        <label class="label">Email address
+          <input type="email" name="email" id="email" required autocomplete="email" placeholder="you@example.com">
+        </label>
+        <div class="hp" aria-hidden="true"><label>Leave blank<input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>
+        <button class="btn" type="submit" id="submit">Request access</button>
+      </div>
+      <p class="label err" id="err" role="alert" hidden>Please check the address and try again.</p>
+      <p class="small" id="note">One letter when the archive opens. No noise in between.</p>
+    </form>
+    <div class="done" id="done" role="status" hidden>
+      <p class="label" style="margin:0 0 8px" id="done-k"></p>
+      <p class="serif" id="done-l"></p>
+    </div>
+  </section>
+
+  <section class="houses" aria-labelledby="houses-h">
+    <div class="houses-head">
+      <div>
+        <p class="label" style="margin:0 0 16px">p. 02 · Expected in the archive</p>
+        <h2 class="big" id="houses-h">The houses<br>on our list.</h2>
+      </div>
+      <p class="small" style="max-width:24em;font-size:18px;line-height:30px">Kept under wraps until the first edit opens. Subscribers see each piece first.</p>
+    </div>
+    <ul class="grid" id="houses"></ul>
+    <p class="small" style="margin-top:20px">Every piece is authenticated before it's listed. Provision is independent and not affiliated with the houses named here.</p>
+  </section>
+</div>
+
+<section class="band" id="consign" aria-labelledby="consign-h">
+  <div class="wrap">
+    <div class="col">
+      <p class="label kicker">p. 04 · Consignment</p>
+      <h2 class="big" id="consign-h">Handled<br>by hand.</h2>
+      <p class="lead" style="max-width:28em">Some bags have more life in them than their closet allows. We take care of everything between your shelf and its next owner, so you don't have to.</p>
+      <a class="btn ghost" href="#reserve" data-intent="consign">Start a consignment</a>
+    </div>
+    <ol class="steps">
+      <li><span class="n">01</span><div><h3>A private consultation</h3><p>Tell us about the piece. We'll arrange the rest at a time that suits you.</p></div></li>
+      <li><span class="n">02</span><div><h3>Authentication and an honest value</h3><p>Each bag is checked, and you'll know what it's worth before you agree to anything.</p></div></li>
+      <li><span class="n">03</span><div><h3>Its own cover story</h3><p>We photograph it, write up where it's been, and place it in an Issue.</p></div></li>
+      <li><span class="n">04</span><div><h3>Passed on</h3><p>When it finds its next owner, you're paid. [PAYOUT TERMS]</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="editor" aria-label="From the editor">
+    <p class="label" style="margin:0">p. 06 · From the editor</p>
+    <blockquote>“Every bag here has lived one life already. Its second one should be just as good.”</blockquote>
+    <p class="lead" style="font-size:18px;line-height:30px;max-width:34em">The best bags are made to outlast their first owner. Provision exists to find them, tell their story properly and pass them on to someone who'll carry them well. Think of each Issue as a small, edited archive, released a few pieces at a time.</p>
+    <p class="label" style="margin:0;color:var(--ink)">Parys LaBeaud · Founder</p>
+    <a class="btn" href="#reserve" data-intent="collect">Request first access</a>
+  </section>
+  <div class="double"></div>
+  <footer class="label">
+    <span>Letters: <a href="mailto:info@provisionarchive.com">info@provisionarchive.com</a></span>
+    <span>@provisionarchive</span>
+    <span>© Provision · New York</span>
+  </footer>
+</div>
+
+<script>
+// Paste the Google Apps Script web app URL here (ends in /exec).
+const SHEET_URL = 'PASTE_WEB_APP_URL_HERE';
+
+const SHAPES = [
+  ['M30 40 C30 4 90 4 90 40', 'M20 40 h80 v40 q0 10 -10 10 h-60 q-10 0 -10 -10 z', 'M20 40 l8 26 h64 l8 -26 M58 62 h4'],
+  ['M40 38 C40 12 56 12 56 38 M64 38 C64 12 80 12 80 38', 'M22 38 h76 l-8 52 h-60 z', 'M30 50 h60'],
+  ['M42 38 C42 14 78 14 78 38', 'M18 46 q0 -8 8 -8 h68 q8 0 8 8 v36 q0 8 -8 8 h-68 q-8 0 -8 -8 z', 'M55 50 h10 v9 h-10 z'],
+  ['M30 42 C34 24 86 24 90 42', 'M14 50 q0 -8 8 -8 h76 q8 0 8 8 v22 q0 8 -8 8 h-76 q-8 0 -8 -8 z', 'M14 60 h92'],
+  ['M34 36 C34 0 86 0 86 36', 'M28 36 h64 l-6 54 h-52 z', 'M28 36 q32 10 64 0'],
+  ['M16 42 C30 12 90 12 104 42', 'M16 42 C30 94 90 94 104 42 C80 54 40 54 16 42 z', 'M60 56 v6']
+];
+const TONES = [['#141210','#B89B5E'],['#7E4F31','#E8DFCF'],['#E8DFCF','#141210'],['#5C1A1B','#B89B5E']];
+const svg = (s, fill, line, accent) =>
+  `<svg viewBox="0 0 120 100"><path d="${s[0]}" fill="none" stroke="${line}" stroke-width="2.5"/><path d="${s[1]}" fill="${fill}" stroke="${line}" stroke-width="1.5"/><path d="${s[2]}" fill="none" stroke="${accent}" stroke-width="1.5"/></svg>`;
+
+const ring = document.getElementById('ring');
+for (let i = 0; i < 8; i++) {
+  const t = TONES[i % TONES.length];
+  ring.insertAdjacentHTML('beforeend', svg(SHAPES[i % SHAPES.length], t[0], '#141210', t[1]));
+}
+const placeRing = () => {
+  const r = Math.min(440, Math.round(window.innerWidth * 0.36));
+  [...ring.children].forEach((el, i) => { el.style.transform = `rotateY(${i * 45}deg) translateZ(${r}px)`; });
+};
+placeRing(); window.addEventListener('resize', placeRing);
+
+const HOUSES = ['Chanel', 'Louis Vuitton', 'Fendi', 'Prada', 'Bottega Veneta'];
+document.getElementById('houses').innerHTML = HOUSES.map((name, i) => `
+  <li>
+    <div class="top label"><span>0${i + 1}</span><span>Under wraps</span></div>
+    <div class="veil" aria-hidden="true">${svg(SHAPES[i % SHAPES.length], '#8C8379', '#4F4740', '#4F4740')}</div>
+    <p class="name serif">${name}</p>
+    <p class="price label" style="margin:0">Pieces from <span>$[—]</span></p>
+  </li>`).join('');
+
+// Sign-up
+const form = document.getElementById('form');
+const email = document.getElementById('email');
+const btn = document.getElementById('submit');
+const err = document.getElementById('err');
+const done = document.getElementById('done');
+const COPY = {
+  collect: { cta: 'Request access', k: 'Your place is reserved', l: "You'll see the first edit before anyone else." },
+  consign: { cta: 'Start a consignment', k: 'Consignment request received', l: "We'll be in touch to arrange a private consultation." }
+};
+const intent = () => form.querySelector('input[name=intent]:checked').value;
+const sync = () => { btn.textContent = COPY[intent()].cta; };
+form.addEventListener('change', sync);
+document.querySelectorAll('[data-intent]').forEach(a => a.addEventListener('click', () => {
+  const v = a.dataset.intent;
+  if (v === 'consign' && a.getAttribute('href') === '#consign') return;
+  document.getElementById('i-' + v).checked = true; sync();
+  setTimeout(() => email.focus({ preventScroll: true }), 500);
+}));
+
+function finish() {
+  const c = COPY[intent()];
+  document.getElementById('done-k').textContent = c.k;
+  document.getElementById('done-l').textContent = c.l;
+  form.hidden = true; form.style.display = 'none'; done.hidden = false;
+}
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const value = email.value.trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) { err.hidden = false; email.focus(); return; }
+  err.hidden = true;
+  if (form.company.value) { finish(); return; }
+  btn.disabled = true; btn.textContent = 'One moment…';
+  try {
+    const body = new URLSearchParams({ email: value, intent: intent(), referrer: document.referrer });
+    await fetch(SHEET_URL, { method: 'POST', mode: 'no-cors', body });
+    finish();
+  } catch (_) {
+    btn.disabled = false; sync();
+    err.textContent = 'Something went wrong. Please try again in a moment.';
+    err.hidden = false;
+  }
+});
+</script>
+</body>
+</html>
