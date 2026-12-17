@@ -285,34 +285,37 @@ const SHEET_URL = 'https://script.google.com/macros/s/AKfycbxspza42JjJsgtiZ2HQwO
 
 // The houses on the ring. To show a real bag later, add  img: 'bags/chanel.png'  (a cut-out photo); it is shown greyed out.
 const HOUSES = [
-  { name: 'Chanel', from: '$1,100', shape: 'flap', size: 0.86 },
+  { name: 'Chanel', from: '$1,100', shape: 'flap', size: 0.82 },
   { name: 'Louis Vuitton', from: '$800', shape: 'dome', size: 1 },
-  { name: 'Fendi', from: '$600', shape: 'baguette', size: 0.8 },
-  { name: 'Prada', from: '$700', shape: 'tote', size: 0.95 },
-  { name: 'Bottega Veneta', from: '$700', shape: 'pouch', size: 0.9 }
+  { name: 'Fendi', from: '$600', shape: 'slim', size: 0.78 },
+  { name: 'Prada', from: '$700', shape: 'topHandle', size: 0.9 },
+  { name: 'Bottega Veneta', from: '$700', shape: 'baguette', size: 0.84 }
 ];
 
-// Soft grey silhouettes, drawn in the theme's palette. Generic shapes, no house marks.
-const BODY = '#E4E2DD', DEEP = '#D6D3CD', LINE = '#C9C5BE';
+// Soft grey silhouettes in the theme's palette.
+const BODY = '#E4E2DD', DEEP = '#D6D3CD', LINE = '#C6C2BA';
 const BAGS = {
-  flap: `<path d="M48 82 C48 18 152 18 152 82" fill="none" stroke="${LINE}" stroke-width="2.4" stroke-dasharray="4 3"/>
-    <rect x="38" y="80" width="124" height="86" rx="5" fill="${BODY}"/>
-    <path d="M38 86 Q38 80 44 80 H156 Q162 80 162 86 V122 Q100 136 38 122 Z" fill="${DEEP}"/>
-    <rect x="92" y="118" width="16" height="11" rx="2" fill="${LINE}"/>`,
+  flap: `<path d="M52 92 C52 30 148 30 148 92" fill="none" stroke="${LINE}" stroke-width="1.6"/>
+    <path d="M55 92 C55 36 145 36 145 92" fill="none" stroke="${LINE}" stroke-width="1.6"/>
+    <rect x="42" y="90" width="116" height="74" rx="3" fill="${BODY}"/>
+    <path d="M42 93 Q42 90 45 90 H155 Q158 90 158 93 V128 H42 Z" fill="${DEEP}"/>
+    <path d="M42 128 H158" stroke="${LINE}" stroke-width="1"/>
+    <rect x="94" y="122" width="12" height="10" rx="1.5" fill="${LINE}"/>`,
   dome: `<path d="M72 76 C72 44 92 44 92 74 M108 74 C108 44 128 44 128 76" fill="none" stroke="${LINE}" stroke-width="4"/>
     <path d="M26 166 V116 Q26 72 100 72 Q174 72 174 116 V166 Z" fill="${BODY}"/>
     <path d="M40 98 Q100 82 160 98" fill="none" stroke="${LINE}" stroke-width="2"/>
     <rect x="26" y="150" width="148" height="16" fill="${DEEP}"/>`,
-  baguette: `<path d="M44 108 C56 74 144 74 156 108" fill="none" stroke="${LINE}" stroke-width="5"/>
-    <rect x="26" y="104" width="148" height="56" rx="9" fill="${BODY}"/>
-    <path d="M26 113 Q26 104 35 104 H165 Q174 104 174 113 V134 H26 Z" fill="${DEEP}"/>
-    <rect x="86" y="122" width="28" height="11" rx="2" fill="${LINE}"/>`,
-  tote: `<path d="M70 84 C70 46 94 46 94 84 M106 84 C106 46 130 46 130 84" fill="none" stroke="${LINE}" stroke-width="4"/>
-    <path d="M46 82 H154 L168 166 H32 Z" fill="${BODY}"/>
-    <path d="M46 82 H154 L156 96 H44 Z" fill="${DEEP}"/>`,
-  pouch: `<path d="M44 104 C38 26 162 26 156 104" fill="none" stroke="${LINE}" stroke-width="5"/>
-    <path d="M28 112 C28 76 172 76 172 112 C172 156 144 170 100 170 C56 170 28 156 28 112 Z" fill="${BODY}"/>
-    <path d="M52 88 Q100 104 148 88" fill="none" stroke="${LINE}" stroke-width="2"/>`
+  slim: `<path d="M40 116 C50 86 150 86 160 116" fill="none" stroke="${LINE}" stroke-width="4"/>
+    <rect x="22" y="112" width="156" height="44" rx="10" fill="${BODY}"/>
+    <path d="M22 122 Q22 112 32 112 H168 Q178 112 178 122 V136 H22 Z" fill="${DEEP}"/>
+    <rect x="84" y="128" width="32" height="10" rx="2" fill="${LINE}"/>`,
+  topHandle: `<path d="M68 86 C68 54 132 54 132 86" fill="none" stroke="${LINE}" stroke-width="5"/>
+    <path d="M36 92 H164 L170 164 H30 Z" fill="${BODY}"/>
+    <path d="M36 92 H164 L165 104 H35 Z" fill="${DEEP}"/>
+    <path d="M52 92 L48 164 M148 92 L152 164" stroke="${LINE}" stroke-width="1"/>`,
+  baguette: `<path d="M50 104 C58 62 142 62 150 104" fill="none" stroke="${LINE}" stroke-width="7" stroke-linecap="round"/>
+    <rect x="30" y="98" width="140" height="66" rx="26" fill="${BODY}"/>
+    <path d="M44 112 Q100 124 156 112" fill="none" stroke="${LINE}" stroke-width="1.5"/>`
 };
 
 (function buildRing() {
